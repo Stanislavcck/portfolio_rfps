@@ -1,0 +1,341 @@
+:root{
+  --bg1:#0b1220;
+  --bg2:#0f172a;
+  --card:#101a33;
+  --text:#e5e7eb;
+  --muted:#a1a1aa;
+  --accent:#7c3aed;
+  --accent2:#06b6d4;
+  --border: rgba(255,255,255,0.10);
+  --shadow: 0 10px 25px rgba(0,0,0,0.35);
+  --radius: 16px;
+}
+
+*{ box-sizing:border-box; }
+
+html, body{
+  height:100%;
+}
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% 10%, rgba(124,58,237,0.25), transparent 60%),
+              radial-gradient(1000px 600px at 80% 20%, rgba(6,182,212,0.20), transparent 55%),
+              linear-gradient(180deg, var(--bg1), var(--bg2));
+}
+
+.container{
+  width:min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.site-header{
+  border-bottom: 1px solid var(--border);
+  background: rgba(11,18,32,0.70);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-row{
+  display:flex;                 /* Flex Layout */
+  gap: 18px;
+  align-items:center;           /* вирівнювання */
+  justify-content: space-between;
+  padding: 18px 0 8px;
+  flex-wrap: wrap;
+}
+
+.brand__role{
+  margin:0;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.brand__name{
+  margin: 6px 0 6px;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.15;
+}
+
+
+
+/* Комбінатор нащадка */
+.nav a{
+  display:inline-block;
+  padding: 10px 12px;
+  border-radius: 999px;
+  text-decoration:none;
+  color: var(--text);
+  border: 1px solid transparent;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+/* Псевдоклас + 2D transform */
+.nav a:hover{
+  border-color: var(--border);
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-2px);
+}
+
+.header-tools{
+  display:flex;                 /* Flex Layout */
+  gap: 16px;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 10px 0 16px;
+  flex-wrap: wrap;
+}
+
+.greeting-box, .search-box{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  flex: 1 1 320px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.20);
+}
+
+.greeting-label{
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.greeting-text{
+  display:block;
+  margin-top: 6px;
+  min-height: 22px;
+  font-weight: 600;
+}
+
+.search-label{
+  display:block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.search-input{
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(11,18,32,0.75);
+  color: var(--text);
+  outline: none;     /*видаляє стандартну обводку фокусу */
+}
+
+/* Атрибутний селектор */
+.search-input[type="search"]{
+  appearance: none; 
+}
+
+.search-meta{
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+
+/* ===== Main sections ===== */
+.section{
+  padding: 26px 0;
+  border-bottom: 1px solid var(--border);
+
+  /* Анімація появи секцій */
+  opacity: 0;
+  transform: translateY(10px);
+  animation: reveal 600ms ease forwards;
+}
+
+
+/* Комбінатор “дитина” */
+.section > h2{
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+
+@keyframes reveal{
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-flex{
+  display:flex;                 /* Flex Layout */
+  gap: 16px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.grid{
+  display:flex;                 /* Flex Layout */
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.card{
+  flex: 1 1 280px;
+  border: 1px solid var(--border);
+  background: rgba(16,26,51,0.75);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+/* 2D transform на картках */
+.card:hover{
+  transform: translateY(-4px) scale(1.01);
+  border-color: rgba(124,58,237,0.35);
+  box-shadow: 0 16px 35px rgba(0,0,0,0.45);
+}
+
+/* Комбінатор нащадка */
+.card h3{
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+/* Комбінатор "нащадок" */
+.card p{
+  margin: 0 0 12px;
+  color: rgba(229,231,235,0.92);
+  line-height: 1.45;
+}
+
+.muted{
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Приклад комбінатора сусіда: li + li */
+.list li + li{
+  margin-top: 6px;
+}
+
+.photo-card{
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.avatar{
+  display:grid;
+  place-items: center;
+  padding: 10px;
+  border-radius: 18px;
+  border: 1px dashed rgba(255,255,255,0.20);
+  background: rgba(255,255,255,0.03);
+}
+
+.pill-list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display:flex;                 /* Flex Layout */
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Селектор по id + нащадок */
+#skills .pill-list li{
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.10);
+  font-size: 13px;
+}
+
+/* ===== Form ===== */
+.contact-form{
+  display:flex;                 /* Flex Layout */
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.field-group{
+  display:flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label{
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Комбінатор “група” через перелік селекторів */
+.field-group input,
+.field-group textarea{
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(11,18,32,0.75);
+  color: var(--text);
+  outline: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+/* Атрибутний селектор */
+input[type="email"]{
+  border-color: rgba(6,182,212,0.20);
+}
+
+.btn{
+  align-self: flex-start;       /* вирівнювання в Flex */
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(124,58,237,0.45);
+  background: linear-gradient(135deg, rgba(124,58,237,0.85), rgba(6,182,212,0.75));
+  color: #071025;
+  font-weight: 800;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.btn:hover{
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.form-status{
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.site-footer{
+  padding: 18px 0;
+}
+
+.footer-row{
+  display:flex;                 /* Flex Layout */
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+/* Приховування результатів пошуку */
+.is-hidden{
+  display:none !important;
+}
+
+.profile-img{
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}

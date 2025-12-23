@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- критично важливий для адаптивності сайту, особливо на мобільних пристроях -->
+  <title>Моє портфоліо</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <p class="brand__role">Портфоліо</p>
+        <h1 class="brand__name">Alex Smith</h1>
+      </div>
+
+      <nav class="nav">
+        <a href="#about">Біографія</a>
+        <a href="#experience">Досвід</a>
+        <a href="#skills">Навички</a>
+        <a href="#hobbies">Хобі</a>
+        <a href="#contact">Зв’язок</a>
+      </nav>
+    </div>
+
+    <div class="container header-tools">
+      <div class="greeting-box">
+        <span class="greeting-label">Повідомлення:</span>
+        <span id="greeting" class="greeting-text"></span>
+      </div>
+
+      <div class="search-box">
+        <label for="searchInput" class="search-label">Пошук по елементах портфоліо</label>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Напр.: html, css, js, спорт, проєкт…"
+          autocomplete="off"
+        />
+        <p class="search-meta">
+          Знайдено: <strong id="searchCount">0</strong>
+          <span id="searchNote"></span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Біографія + зображення -->
+    <section id="about" class="section">
+      <h2>Коротка біографія</h2>
+
+      <div class="about-flex">
+        <article class="card search-item">
+          <h3>Про мене</h3>
+          <p>
+            Я – Alex Smith, фронтенд-розробник із практичним досвідом створення сучасних веб-застосунків. 
+            Спеціалізуюся на розробці клієнтської частини з використанням сучасних JavaScript-фреймворків та інструментів.
+            У роботі дотримуюся принципів чистого коду, компонентного підходу та масштабованої архітектури.
+            Орієнтуюся на продуктивність, зручність користувача та підтримуваність рішень у довгостроковій перспективі.
+          </p>
+          <ul class="list">
+            <li>Країна: Україна</li>
+            <li>Напрям: веб-розробка, FrontEnd</li>
+            <li>Ціль: зробити коректну реалізацію під вимоги</li>
+          </ul>
+        </article>
+
+        <figure class="card photo-card search-item">
+          <h3>Цифрове зображення власника</h3>
+
+          <div class="avatar">
+            <img class="profile-img" src="assets/images/alexsmith_photo.jpg" alt="Фото власника портфоліо" width="220" height="220"/>
+          </div>
+
+        </figure>
+      </div>
+    </section>
+
+    <!-- Досвід -->
+    <section id="experience" class="section">
+      <h2>Досвід</h2>
+
+      <div class="grid">
+        <article class="card search-item">
+          <h3>Бекграунд</h3>
+          <p>
+            Маю досвід розробки веб-проєктів різної складності – від інформаційних сайтів до інтерактивних SPA-застосунків.
+            Працював над реалізацією адаптивних інтерфейсів, інтеграцією клієнтської логіки з API, оптимізацією продуктивності
+            та покращенням UX.
+          </p>
+        </article>
+
+        <article class="card search-item">
+          <h3>Командна робота</h3>
+          <p>
+            Маю досвід роботи в команді над комерційними та довготривалими веб-проєктами з чітким розподілом відповідальності.
+            Активно взаємодію з дизайнерами, бекенд-розробниками та тестувальниками, забезпечуючи узгодженість рішень і
+            стабільність результату. Працюю з Git-флоу, беру участь у code review та дотримуюся командних стандартів якості коду.
+          </p>
+        </article>
+
+        <article class="card search-item">
+          <h3>Плани</h3>
+          <p>
+            Планую розвиватися як веб-розробник у напрямку складних високонавантажених застосунків та масштабованої архітектури.
+            Орієнтуюся на поглиблення експертизи в сучасних фреймворках, продуктивності, безпеці та доступності веб-інтерфейсів.
+            У довгостроковій перспективі прагну брати участь у проєктуванні технічних рішень і впливати на архітектуру продуктів.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Навички + вміння -->
+    <section id="skills" class="section">
+      <h2>Навички та вміння</h2>
+
+      <div class="grid">
+        <article class="card search-item">
+          <h3>FrontEnd</h3>
+          <ul class="pill-list">
+            <li>HTML5, семантика</li>
+            <li>CSS3, адаптив</li>
+            <li>JavaScript ES6+</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>jQuery</li>
+            <li>REST API</li>
+            <li>Cross-browser layout</li>
+          </ul>
+        </article>
+
+        <article class="card search-item">
+          <h3>Soft Skills</h3>
+          <ul class="pill-list">
+            <li>Командна робота</li>
+            <li>Швидке навчання</li>
+            <li>Аналітичне мислення</li>
+            <li>English B2+</li>
+            <li>Відповідальність</li>
+          </ul>
+        </article>
+
+        <article class="card search-item">
+          <h3>Інші навички</h3>
+          <ul class="pill-list">
+            <li>Git, git-flow</li>
+            <li>npm / yarn</li>
+            <li>Figma</li>
+            <li>Code quality</li>
+            <li>Client-server basics</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Хобі -->
+    <section id="hobbies" class="section">
+      <h2>Хобі</h2>
+
+      <div class="grid">
+        <article class="card search-item">
+          <h3>Спорт</h3>
+          <p>Тренування для здоров’я, витривалості та дисципліни.</p>
+        </article>
+
+        <article class="card search-item">
+          <h3>Ігри</h3>
+          <p>Інколи граю в ігри — для відпочинку та розвитку реакції/логіки.</p>
+        </article>
+
+        <article class="card search-item">
+          <h3>Музика</h3>
+          <p>Слухаю музику під навчання та під час прогулянок.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Зворотний зв'язок -->
+    <section id="contact" class="section">
+      <h2>Зворотній зв’язок</h2>
+
+      <article class="card">
+        <h3>Форма контакту</h3>
+        <p class="muted">
+          При наведенні курсора на будь-яке поле форми фон і рамка змінюються (реалізовано через JS).
+        </p>
+
+        <form id="contactForm" class="contact-form" action="#" method="post">
+          <div class="field-group">
+            <label for="name">Ім’я</label>
+            <input id="name" name="name" type="text" placeholder="Введи ім’я" required />
+          </div>
+
+          <div class="field-group">
+            <label for="email">Електронна скринька</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com" required />
+          </div>
+
+          <div class="field-group">
+            <label for="message">Повідомлення</label>
+            <textarea id="message" name="message" rows="5" placeholder="Напиши повідомлення..." required></textarea>
+          </div>
+
+          <button class="btn" type="submit">Надіслати</button>
+          <p id="formStatus" class="form-status"></p>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>© <span id="year"></span> Modern portfolio</p>
+      <p class="muted"> Built with HTML/CSS/JS </p>
+    </div>
+  </footer>
+</body>
+</html>
